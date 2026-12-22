@@ -1,5 +1,5 @@
-// Random ids, hashes, and sealing the Meta access tokens, with WebCrypto, so the same
-// code runs in Node and in the browser demo.
+// Random ids, hashes, and sealing secrets (notes, private details and account keys) with
+// WebCrypto, so the same code runs in Node and in the browser demo.
 const subtle = () => globalThis.crypto.subtle;
 const enc = new TextEncoder();
 const hex = (buf) => Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('');
