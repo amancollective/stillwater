@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stillwater: booking, payments and notes for therapists</title>
+  <meta name="description" content="Stillwater brings booking, card payments, receipts and private notes into one place for therapists in solo practice. Free, open source, and you host it.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#F7F7FC">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="top">
+    <img src="logo.svg" alt="Stillwater" width="170" height="48">
+    <nav><a href="app/">Try the demo</a><a href="https://github.com/amancollective/stillwater#install-it">Install</a><a href="https://github.com/amancollective/stillwater">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Booking, payments and notes. <em>Quiet, in one place.</em></h1>
+      <p>A calendar link, a payment app, a folder of notes and a spreadsheet of receipts. Stillwater puts the admin of a solo practice in one private place: clients book and pay online, reminders go out on their own, receipts carry what insurers ask for, and your notes stay encrypted.</p>
+      <p class="cta"><a class="btn primary" href="app/">Try the demo</a><a class="btn" href="https://github.com/amancollective/stillwater#install-it">Install it</a></p>
+      <img class="shot" src="example.png" alt="Stillwater's week for a made-up counselling practice. Today has four sessions, three of them paid, two notes are waiting to be written, and $2,580 was received this month. Alex Morgan's 9 AM session is paid with its note still to write, and later today Riley Torres's 2 PM session is unpaid.">
+    </section>
+    <section class="card">
+      <h2>What it does</h2>
+      <ul class="feats">
+        <li><b>A booking page that takes payment</b>Clients choose a kind of session and a free time from your hours, then pay by card on Stripe's own page. The time is held while they pay.</li>
+        <li><b>Reminders that say when, not why</b>A confirmation and a reminder by email, and by text for clients who agreed. Nothing clinical is ever in a message.</li>
+        <li><b>Receipts for insurance</b>Each payment gets a printable receipt. Turn on the insurance details and it carries your license, NPI, the procedure and diagnosis codes, for out-of-network claims.</li>
+        <li><b>Private notes, encrypted</b>A note for each session and a file for each client, encrypted before they're saved. A switch shows initials only, for when your screen is shared.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>How it works</h2>
+      <ol class="flow">
+        <li><b>Run Stillwater</b> on your own server, with Docker or on Render, and connect your email. Add Stripe for card payments and Twilio for texts if you like.</li>
+        <li><b>Set your hours and kinds of session</b>, with fees, a gap between sessions and how much notice you need.</li>
+        <li><b>Share your booking link.</b> Sessions, payments and reminders arrive in your week; you write the notes.</li>
+      </ol>
+<pre>docker run -d -p 8080:8080 -v stillwater-data:/data \
+  -e STILLWATER_PASSWORD='choose-a-long-password' \
+  -e STILLWATER_PUBLIC_URL='https://book.yourpractice.com' \
+  stillwater</pre>
+    </section>
+    <section class="card">
+      <h2>Honest about privacy</h2>
+      <p>Stillwater keeps everything on the server you run. Notes, dates of birth, diagnosis codes and your Stripe and mail keys are encrypted in its data file; names and contact details aren't, so it can send reminders. It hasn't been audited, and running it doesn't make you HIPAA compliant by itself: that depends on where you host it, your mail provider and how you work. It doesn't host video; use the video service you already trust.</p>
+    </section>
+    <section class="card">
+      <h2>Want help?</h2>
+      <p>Stillwater is made by Aman Dudeja. To get it set up for your practice, get in touch at <a href="https://amandudeja.com">amandudeja.com</a>.</p>
+    </section>
+  </main>
+  <footer class="foot">Stillwater is open source under the GNU AGPL, version 3. The demo's practice, clients and notes are made up. Stripe and Twilio are trademarks of their owners; Stillwater isn't made by either or connected with them.</footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F7F7FC">
+<title>Stillwater</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="demo-bar" id="demo-bar" hidden>Demo with a made-up counselling practice, all in this tab. Nobody here is real and nothing is sent. <a href="../">About Stillwater</a></div>
+<section id="login" class="login" hidden>
+  <img src="../logo.svg" alt="Stillwater" width="220" height="68">
+  <form id="login-form">
+    <label>Password <input type="password" id="login-password" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Sign in</button>
+    <p class="error" id="login-error" role="alert"></p>
+  </form>
+</section>
+<div id="shell" class="shell" hidden>
+  <nav class="side" aria-label="Main">
+    <a class="brand" href="#/"><img src="../logo.svg" alt="Stillwater" width="150" height="47"></a>
+    <a href="#/week" data-nav="week">Week</a>
+    <a href="#/clients" data-nav="clients">Clients</a>
+    <a href="#/payments" data-nav="payments">Payments</a>
+    <a href="#/hours" data-nav="hours">Hours and sessions</a>
+    <a href="#/messages" data-nav="messages">Messages</a>
+    <a href="#/settings" data-nav="settings">Settings</a>
+    <a href="#/logs" data-nav="logs">Logs</a>
+    <label class="check hide-names"><input type="checkbox" id="hide-names"> Initials only</label>
+    <p class="care">Your notes are encrypted before they're saved. Messages to clients say when and where, never why.</p>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<p class="toast" id="toast" role="status" hidden></p>
+<script src="../shared/engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

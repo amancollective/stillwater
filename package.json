@@ -1,0 +1,37 @@
+{
+  "name": "stillwater",
+  "version": "1.0.0",
+  "description": "Booking, card payments, receipts and private notes for therapists in solo practice. A booking page that takes payment with Stripe, reminders that say when and where but never why, receipts with the details insurers ask for, and each client's file with your notes, encrypted. You host it.",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "author": "Aman Dudeja (https://amandudeja.com)",
+  "homepage": "https://github.com/amancollective/stillwater",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/amancollective/stillwater.git"
+  },
+  "bugs": {
+    "url": "https://github.com/amancollective/stillwater/issues"
+  },
+  "keywords": [
+    "therapy",
+    "counselling",
+    "private-practice",
+    "booking",
+    "payments",
+    "stripe",
+    "superbill",
+    "clinical-notes",
+    "self-hosted"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --watch server.mjs",
+    "start": "node server.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"test/*.test.js\""
+  }
+}
